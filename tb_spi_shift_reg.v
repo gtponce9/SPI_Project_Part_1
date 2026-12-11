@@ -72,17 +72,14 @@ module tb_spi_shift_reg;
 
     //--------------------------------------------------------------------------
     initial begin
-
-        //----------------------------------------------------------------------
-        // Test 1: reset
-        //----------------------------------------------------------------------
+    // 5 resets
         sys_rst_n = 1'b0;
         repeat (5) @(negedge sys_clk);
         sys_rst_n = 1'b1;
         @(negedge sys_clk);
 
         //----------------------------------------------------------------------
-        // Tests 2 and 3: transmit 0xA5C3 while receiving 0xFF00
+        // transmit 0xA5C3 while receiving 0xFF00
         //----------------------------------------------------------------------
         tx_word = 16'hA5C3;                     // 1010_0101_1100_0011
         pulse_load(tx_word);
@@ -98,7 +95,6 @@ module tb_spi_shift_reg;
         repeat (4) begin
             @(negedge sys_clk);
         end
-        // Extra rise_en without latch_rx must not change rx_data
         miso = 1'b1;
         pulse_rise;
         pulse_rise;
